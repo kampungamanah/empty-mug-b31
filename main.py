@@ -56,6 +56,9 @@ def main():
                key=lambda i: (scored[i][0][0], -len(scored[i][1]), -i))
     winner = scored[best][1]
     assert 1 <= len(winner) <= 160 and winner.strip()
+    # Guard the winner benchmark: enough concrete specifics and a turn.
+    _, w_spec, w_con, w_voi, _ = scored[best][0]
+    assert w_spec >= 3 and w_con >= 1 and w_voi >= 1, scored[best][0]
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(winner + "\n")
